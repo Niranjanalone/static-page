@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Beautiful Journey ❤️</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Comic Sans MS", cursive, sans-serif;
+        background: linear-gradient(135deg, #ffe1ec, #fff5d6);
+        overflow-x: hidden;
+        text-align: center;
+        color: #ff4d79;
+      }
+
+      .screen {
+        display: none;
+        min-height: 100vh;
+        width: 100%;
+        padding: 25px 15px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .screen.active {
+        display: flex;
+      }
+
+      /* INTRO */
+
+      #intro {
+        background: linear-gradient(135deg, #ffd6e7, #fff0d9);
+      }
+
+      .intro-title {
+        font-size: clamp(27px, 6vw, 45px);
+        margin-bottom: 15px;
+      }
+
+      .intro-subtitle {
+        color: #ad4770;
+        margin-bottom: 35px;
+      }
+
+      /* DOOR */
+
+      .door-frame {
+        width: 220px;
+        height: 330px;
+        padding: 10px;
+        background: #69364a;
+        border: 5px solid #e6ae60;
+        border-radius: 10px 10px 0 0;
+        perspective: 1000px;
+        box-shadow: 0 0 35px #ff8eb5;
+      }
+
+      .door {
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(90deg, #713b52, #b76e84);
+        border: 4px solid #e9b66e;
+        transform-origin: left;
+        transition: transform 2s ease-in-out;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .door.open {
+        transform: rotateY(-110deg);
+      }
+
+      .door-panel {
+        width: 75%;
+        height: 75%;
+        border: 3px solid #e7b96f;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #ffe5a9;
+        font-size: 23px;
+      }
+
+      .door-knob {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        height: 15px;
+        width: 15px;
+        border-radius: 50%;
+        background: gold;
+      }
+
+      .open-btn {
+        margin-top: 30px;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 30px;
+        background: #ff5c91;
+        color: white;
+        font-size: 17px;
+        cursor: pointer;
+        box-shadow: 0 5px 15px #ffb2cb;
+        animation: pulse 1.5s infinite;
+      }
+
+      @keyframes pulse {
+        50% {
+          transform: scale(1.07);
+        }
+      }
+
+      /* FLOWER SCREEN */
+
+      #flower-screen {
+        background: radial-gradient(circle, #42204e, #170e29 75%);
+        color: #ffe5f1;
+        overflow: hidden;
+      }
+
+      .flower-heading {
+        font-size: clamp(28px, 6vw, 42px);
+        color: #ffb5d2;
+        text-shadow: 0 0 20px #ff4d9b;
+        animation: glowText 2s infinite alternate;
+      }
+
+      .flower-subtitle {
+        margin-top: 12px;
+        color: #f9c7df;
+      }
+
+      @keyframes glowText {
+        to {
+          text-shadow: 0 0 35px #ff4d9b;
+        }
+      }
+
+      /* FLOWER */
+
+      .flower-garden {
+        position: relative;
+        width: 280px;
+        height: 330px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 20px auto;
+      }
+
+      .glow-circle {
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        background: #e52a52;
+        filter: blur(75px);
+        opacity: 0.38;
+        border-radius: 50%;
+        animation: flowerGlow 3s infinite alternate;
+      }
+
+      @keyframes flowerGlow {
+        to {
+          opacity: 0.8;
+          transform: scale(1.3);
+        }
+      }
+
+      .stem {
+        position: absolute;
+        width: 12px;
+        height: 170px;
+        background: linear-gradient(90deg, #155936, #4fc27b, #155936);
+        top: 135px;
+        left: 134px;
+        border-radius: 20px;
+        box-shadow: 0 0 12px rgba(85, 255, 155, 0.35);
+        transform-origin: top;
+        transform: scaleY(0);
+        animation: growStem 2s 1s forwards;
+      }
+
+      @keyframes growStem {
+        to {
+          transform: scaleY(1);
+        }
+      }
+
+      .leaf {
+        position: absolute;
+        width: 70px;
+        height: 32px;
+        background: linear-gradient(135deg, #76d497, #1f7044 70%);
+        border-radius: 100% 8% 100% 8%;
+        border: 1px solid #8ae3a8;
+        box-shadow: inset 8px 0 12px rgba(255, 255, 255, 0.12);
+        top: 220px;
+        opacity: 0;
+        animation: leafAppear 1s 2s forwards;
+      }
+
+      .leaf-left {
+        left: 69px;
+        transform: rotate(18deg);
+      }
+
+      .leaf-right {
+        right: 69px;
+        transform: scaleX(-1) rotate(18deg);
+      }
+
+      @keyframes leafAppear {
+        to {
+          opacity: 1;
+        }
+      }
+
+      .rose-head {
+        position: absolute;
+        width: 178px;
+        height: 178px;
+        top: 15px;
+        left: 51px;
+        animation: flowerOpen 2s 1.2s both;
+      }
+
+      .rose-petal {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 72px;
+        height: 92px;
+        margin-left: -36px;
+        margin-top: -46px;
+        border-radius: 70% 70% 45% 45%;
+        background: linear-gradient(
+          135deg,
+          #ff8fa7 3%,
+          #df3159 48%,
+          #8f1232 100%
+        );
+        box-shadow:
+          0 4px 12px rgba(255, 90, 125, 0.5),
+          inset 8px 8px 16px rgba(255, 180, 194, 0.25),
+          inset -8px -8px 12px rgba(91, 8, 32, 0.22);
+        transform-origin: 50% 82%;
+      }
+
+      .rp1 {
+        transform: rotate(0deg) translateY(-39px) scale(0.9);
+        z-index: 2;
+      }
+      .rp2 {
+        transform: rotate(45deg) translateY(-40px) scale(0.92);
+        z-index: 2;
+      }
+      .rp3 {
+        transform: rotate(90deg) translateY(-40px) scale(0.92);
+        z-index: 2;
+      }
+      .rp4 {
+        transform: rotate(135deg) translateY(-40px) scale(0.92);
+        z-index: 2;
+      }
+      .rp5 {
+        transform: rotate(180deg) translateY(-39px) scale(0.9);
+        z-index: 2;
+      }
+      .rp6 {
+        transform: rotate(225deg) translateY(-40px) scale(0.92);
+        z-index: 2;
+      }
+      .rp7 {
+        transform: rotate(270deg) translateY(-40px) scale(0.92);
+        z-index: 2;
+      }
+      .rp8 {
+        transform: rotate(315deg) translateY(-40px) scale(0.92);
+        z-index: 2;
+      }
+      .rp9 {
+        transform: rotate(22deg) translateY(-20px) scale(0.58);
+        z-index: 4;
+        background: linear-gradient(135deg, #ff9bac, #cd1f48);
+      }
+      .rp10 {
+        transform: rotate(112deg) translateY(-20px) scale(0.58);
+        z-index: 4;
+        background: linear-gradient(135deg, #ff9bac, #cd1f48);
+      }
+      .rp11 {
+        transform: rotate(202deg) translateY(-20px) scale(0.58);
+        z-index: 4;
+        background: linear-gradient(135deg, #ff9bac, #cd1f48);
+      }
+      .rp12 {
+        transform: rotate(292deg) translateY(-20px) scale(0.58);
+        z-index: 4;
+        background: linear-gradient(135deg, #ff9bac, #cd1f48);
+      }
+
+      @keyframes flowerOpen {
+        from {
+          transform: scale(0) rotate(-90deg);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1) rotate(0);
+          opacity: 1;
+        }
+      }
+
+      .sparkle {
+        position: absolute;
+        font-size: 25px;
+        animation: sparkleFloat 2s infinite alternate;
+      }
+
+      .sparkle1 {
+        top: 20px;
+        left: 15px;
+      }
+      .sparkle2 {
+        top: 90px;
+        right: 10px;
+      }
+      .sparkle3 {
+        bottom: 70px;
+        left: 20px;
+      }
+      .sparkle4 {
+        bottom: 40px;
+        right: 20px;
+      }
+
+      @keyframes sparkleFloat {
+        to {
+          transform: translateY(-20px) scale(1.3);
+          opacity: 1;
+        }
+      }
+
+      /* FLOWER MESSAGE */
+
+      .flower-message {
+        max-width: 550px;
+        margin: 10px 15px 30px;
+        padding: 25px;
+        border: 1px solid #ff91bd;
+        border-radius: 25px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 25px rgba(255, 105, 180, 0.25);
+        line-height: 1.8;
+      }
+
+      .flower-message h2,
+      .flower-message h3 {
+        color: #ffacd0;
+        margin-bottom: 15px;
+      }
+
+      .flower-message p {
+        margin: 12px 0;
+      }
+
+      .signature {
+        color: #ffacd0;
+        font-size: 19px;
+        font-weight: bold;
+      }
+
+      /* JOURNEY */
+
+      #journey {
+        background: linear-gradient(#d8eaff, #ffe2ed);
+        position: relative;
+      }
+
+      .journey-title {
+        font-size: clamp(25px, 6vw, 42px);
+        margin-bottom: 15px;
+      }
+
+      .sky {
+        width: 100%;
+        height: 180px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .plane {
+        position: absolute;
+        font-size: 65px;
+        left: -100px;
+        top: 50px;
+        animation: fly 8s linear infinite;
+      }
+
+      @keyframes fly {
+        from {
+          left: -100px;
+        }
+        to {
+          left: 110%;
+        }
+      }
+
+      .cloud {
+        position: absolute;
+        font-size: 55px;
+        opacity: 0.7;
+        animation: cloudMove 15s linear infinite;
+      }
+
+      .cloud:nth-child(2) {
+        top: 100px;
+        animation-duration: 20s;
+      }
+
+      @keyframes cloudMove {
+        from {
+          left: 110%;
+        }
+        to {
+          left: -150px;
+        }
+      }
+
+      /* WISH CARDS */
+
+      .wish-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+        max-width: 1000px;
+        margin: 25px auto;
+      }
+
+      .wish {
+        background: #fff5f8;
+        width: 260px;
+        min-height: 130px;
+        padding: 25px 18px;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px #e8a4bd;
+        cursor: pointer;
+        transition: 0.3s;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 17px;
+      }
+
+      .wish:hover {
+        transform: scale(1.07) rotate(-2deg);
+        background: #ffd5e5;
+      }
+
+      /* MODAL */
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(40, 10, 30, 0.7);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 100;
+        padding: 20px;
+      }
+
+      .modal-content {
+        background: #fff0f5;
+        padding: 30px;
+        border-radius: 25px;
+        max-width: 400px;
+        width: 100%;
+        position: relative;
+        animation: pop 0.4s;
+      }
+
+      .modal-content h2 {
+        margin-bottom: 15px;
+      }
+
+      .close {
+        position: absolute;
+        right: 15px;
+        top: 10px;
+        font-size: 28px;
+        cursor: pointer;
+      }
+
+      @keyframes pop {
+        from {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* HEARTS */
+
+      .heart {
+        position: fixed;
+        bottom: -30px;
+        font-size: 22px;
+        pointer-events: none;
+        animation: heartFloat 5s linear forwards;
+        z-index: 10;
+      }
+
+      @keyframes heartFloat {
+        to {
+          transform: translateY(-110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* FINAL */
+
+      .final-message {
+        margin: 30px 15px;
+        padding: 25px;
+        background: #fff0f5;
+        border-radius: 25px;
+        box-shadow: 0 5px 20px #e8a4bd;
+        max-width: 650px;
+        line-height: 1.8;
+      }
+
+      footer {
+        padding: 25px;
+        font-size: 17px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- STEP 1: MAGIC DOOR -->
+
+    <section class="screen active" id="intro">
+      <h1 class="intro-title">❤️ A Little Surprise For You ❤️</h1>
+
+      <p class="intro-subtitle">
+        A new year is waiting... and so is a beautiful journey.
+      </p>
+
+      <div class="door-frame">
+        <div class="door" id="door">
+          <div class="door-panel">Our<br />Forever ❤️</div>
+
+          <div class="door-knob"></div>
+        </div>
+      </div>
+
+      <button class="open-btn" onclick="openDoor()">🚪 Open Our Door ❤️</button>
+
+      <p style="margin-top: 20px; color: #ad4770">
+        Something magical is waiting inside...
+      </p>
+    </section>
+
+    <!-- STEP 2: ROSE -->
+
+    <section class="screen" id="flower-screen">
+      <h1 class="flower-heading">A Rose For You ❤️</h1>
+
+      <p class="flower-subtitle">
+        Even though I am not there, I wanted to make you smile...
+      </p>
+
+      <div class="flower-garden">
+        <div class="glow-circle"></div>
+
+        <div class="flower">
+          <div class="stem"></div>
+
+          <div class="leaf leaf-left"></div>
+          <div class="leaf leaf-right"></div>
+
+          <div class="rose-head">
+            <span class="rose-petal rp1"></span>
+            <span class="rose-petal rp2"></span>
+            <span class="rose-petal rp3"></span>
+            <span class="rose-petal rp4"></span>
+            <span class="rose-petal rp5"></span>
+            <span class="rose-petal rp6"></span>
+            <span class="rose-petal rp7"></span>
+            <span class="rose-petal rp8"></span>
+            <span class="rose-petal rp9"></span>
+            <span class="rose-petal rp10"></span>
+            <span class="rose-petal rp11"></span>
+            <span class="rose-petal rp12"></span>
+          </div>
+        </div>
+
+        <div class="sparkle sparkle1">✨</div>
+        <div class="sparkle sparkle2">✨</div>
+        <div class="sparkle sparkle3">⭐</div>
+        <div class="sparkle sparkle4">💗</div>
+      </div>
+
+      <div class="flower-message">
+        <h2>To Nikky 🌸</h2>
+
+        <p>
+          सरत्या वर्षाला निरोप देताना मनात एकच भावना आहे, की 2026 या वर्षाने मला
+          दिलेली सर्वात सुंदर, अनमोल आणि आयुष्यभर जपावी अशी भेट म्हणजे तू आहेस,
+          बायको! ❤️
+        </p>
+
+        <p>
+          तुझं माझ्या आयुष्यात येणं, तुझं हसणं आणि प्रत्येक क्षणी तुझी साथ
+          मिळणं, यापेक्षा मोठी भेट माझ्यासाठी दुसरी कोणतीच असू शकत नाही. ❤️
+        </p>
+
+        <p>
+          मी कदाचित परिपूर्ण व्यक्ती नसेन, माझ्याकडून चुका देखील होतील; पण 2027
+          मध्ये तुला आनंदी ठेवण्यासाठी, तुझ्या चेहऱ्यावर हसू कायम ठेवण्यासाठी
+          आणि तुला आयुष्यभर जपण्यासाठी मी माझे सर्वोत्तम प्रयत्न नक्की करेन.
+        </p>
+
+        <p>
+          येणारं नवीन वर्ष आपल्या आयुष्यात भरभरून सुख, प्रेम, आनंद आणि सुंदर
+          आठवणी घेऊन येवो. सुख-दुःखाच्या प्रत्येक वळणावर आपली साथ अशीच कायम
+          राहो, हीच देवाकडे प्रार्थना!
+        </p>
+
+        <p>
+          2026 मधली माझी सर्वात सुंदर भेट तू आहेस आणि 2027 सह येणाऱ्या प्रत्येक
+          वर्षातही माझ्या आयुष्याचा सर्वात सुंदर भाग तूच असावीस, एवढीच इच्छा! ❤️
+        </p>
+
+        <h3>
+          <bold>नवीन वर्षाच्या तुला मनापासून खूप खूप शुभेच्छा, बायको! 🥰</bold>
+        </h3>
+
+        <p class="signature">
+          With lots of love,<br />
+          Santosh ❤️
+        </p>
+      </div>
+
+      <button class="open-btn" onclick="startJourney()">
+        ✈️ Let's Begin Our Journey Together
+      </button>
+    </section>
+
+    <!-- STEP 3: NEW YEAR JOURNEY -->
+
+    <section class="screen" id="journey">
+      <h1 class="journey-title">🎆 Happy New Year 2027! 🎆</h1>
+
+      <p>A new year, a new journey, and my favourite travel partner ❤️</p>
+
+      <div class="sky">
+        <div class="plane">✈️💗</div>
+
+        <div class="cloud">☁️</div>
+        <div class="cloud">☁️</div>
+      </div>
+
+      <h2>Our Beautiful Journey Begins ❤️</h2>
+
+      <p style="margin: 15px">
+        Call me AT 12 AM for a little wish. There's a surprise waiting for you!
+      </p>
+
+      <div class="final-message">
+        <h2>❤️ One Little Promise ❤️</h2>
+
+        <p style="margin-top: 15px; font-size: 19px">
+          "लग्नाआधी ३१ ला मित्र होते, आता तू आहेस. आणि खरं सांगू? हे जास्त भारी
+          आहे."
+        </p>
+
+        <br />
+
+        <h2>✈️ Let's Travel Together!</h2>
+
+        <p>
+          No matter where life takes us, I want you beside me in every journey.
+        </p>
+
+        <br />
+
+        <h2>Happy New Year, My Favourite Person! ❤️</h2>
+      </div>
+
+      <footer>Made with ❤️ by <b>Santosh</b></footer>
+    </section>
+
+    <!-- MESSAGE POPUP -->
+
+    <div class="modal" id="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">×</span>
+
+        <h2 id="modal-text">You are amazing! ❤️</h2>
+
+        <div style="font-size: 70px; margin: 20px">💖</div>
+
+        <p>Another beautiful reason to smile!</p>
+      </div>
+    </div>
+
+    <script>
+      /* DOOR OPENING */
+
+      function openDoor() {
+        const door = document.getElementById("door");
+
+        door.classList.add("open");
+
+        createHearts();
+
+        setTimeout(() => {
+          document.getElementById("intro").classList.remove("active");
+
+          document.getElementById("flower-screen").classList.add("active");
+
+          window.scrollTo(0, 0);
+        }, 1800);
+      }
+
+      /* START JOURNEY */
+
+      function startJourney() {
+        createHearts();
+
+        document.getElementById("flower-screen").classList.remove("active");
+
+        document.getElementById("journey").classList.add("active");
+
+        window.scrollTo(0, 0);
+      }
+
+      /* WISH POPUPS */
+
+      const messages = [
+        "You are my favourite person! ❤️",
+
+        "Your smile makes my world brighter! ✨",
+
+        "Every journey is special with you! ✈️",
+
+        "More memories, more laughter, more love! 💕",
+
+        "You are my sweetest blessing! 🥰",
+
+        "I choose you in every lifetime! ❤️",
+
+        "Hugs and endless happiness for you! 🤗",
+      ];
+
+      document.querySelectorAll(".wish").forEach((wish) => {
+        wish.addEventListener("click", () => {
+          const index = Math.floor(Math.random() * messages.length);
+
+          document.getElementById("modal-text").textContent = messages[index];
+
+          document.getElementById("modal").style.display = "flex";
+
+          createHearts();
+        });
+      });
+
+      /* CLOSE POPUP */
+
+      function closeModal() {
+        document.getElementById("modal").style.display = "none";
+      }
+
+      document.getElementById("modal").addEventListener("click", (e) => {
+        if (e.target.id === "modal") closeModal();
+      });
+
+      /* FLOATING HEARTS */
+
+      function createHearts() {
+        for (let i = 0; i < 15; i++) {
+          const heart = document.createElement("div");
+
+          heart.className = "heart";
+
+          heart.textContent = ["❤️", "💗", "💕", "💖"][
+            Math.floor(Math.random() * 4)
+          ];
+
+          heart.style.left = Math.random() * 100 + "vw";
+
+          heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+
+          document.body.appendChild(heart);
+
+          setTimeout(() => heart.remove(), 6000);
+        }
+      }
+
+      /* BACKGROUND HEARTS */
+
+      setInterval(() => {
+        if (document.getElementById("journey").classList.contains("active")) {
+          const heart = document.createElement("div");
+
+          heart.className = "heart";
+          heart.textContent = "❤️";
+
+          heart.style.left = Math.random() * 100 + "vw";
+
+          document.body.appendChild(heart);
+
+          setTimeout(() => heart.remove(), 5000);
+        }
+      }, 700);
+    </script>
+  </body>
+</html>
